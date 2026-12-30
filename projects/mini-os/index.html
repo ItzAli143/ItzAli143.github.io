@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mac-Blend Mini OS — Mustansar Ali</title><meta name="description" content="A mini operating-system desktop built in Python, exploring windows, apps and a dock. Click around the live desktop:"><style>:root{--bg:#070b14;--card:#0e1626;--line:#1e2c47;--txt:#e8eef9;--mut:#93a5c4;--acc:#38bdf8;--acc2:#a78bfa;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(900px 450px at 80% -10%,#16294d 0,var(--bg) 55%);color:var(--txt);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:34px 20px 60px}a{color:var(--acc);text-decoration:none}
+.back{color:var(--mut);font-size:.95rem}h1{font-size:clamp(1.8rem,5vw,2.7rem);margin:16px 0 8px;line-height:1.15}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:680px;margin-bottom:22px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}.tag{font-size:.78rem;border:1px solid var(--line);color:var(--acc);border-radius:999px;padding:3px 11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.live{color:var(--ok);font-size:.82rem;font-weight:700;letter-spacing:.04em}
+label{font-size:.88rem;color:var(--mut);display:block;margin:12px 0 4px}
+input,select,textarea{width:100%;background:#0a1220;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 12px;font:inherit}
+button{margin-top:14px;background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;color:#06121f;font-weight:700;padding:11px 22px;border-radius:10px;cursor:pointer;font:inherit}
+button.ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.out{margin-top:14px;font-weight:600;color:var(--ok);min-height:1.4em;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:.95rem}
+canvas{max-width:100%;border-radius:10px;border:1px solid var(--line)}input[type=range]{accent-color:var(--acc);padding:0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{color:var(--mut);text-align:center;margin-top:40px;font-size:.9rem}</style></head><body><div class="wrap">
+<a class="back" href="../../">← Mustansar Ali · Portfolio</a>
+<h1>💻 Mac-Blend <span class="grad">Mini OS</span></h1><p class="sub">A mini operating-system desktop built in Python, exploring windows, apps and a dock. Click around the live desktop:</p><div class="tags"><span class="tag">Python</span><span class="tag">GUI</span><span class="tag">Desktop</span></div>
+<div class="card"><span class="live">▶ LIVE DESKTOP</span>
+<div id="screen" style="background:linear-gradient(135deg,#1e3a5f,#3b2d63);border-radius:12px;min-height:260px;padding:22px">
+<div style="display:flex;justify-content:space-between;color:#cfe3ff;font-size:.9rem"><span>🍎 Mac-Blend</span><span id="clock"></span></div>
+<div id="win" style="background:rgba(10,18,32,.92);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:34px;max-width:520px">
+<b id="wt">Welcome</b><p id="wb" style="color:var(--mut);margin-top:6px">Click an app in the dock below.</p></div></div>
+<div style="display:flex;gap:14px;justify-content:center;margin-top:16px">
+<button class="ghost" onclick="app('📁 Files','Documents · Projects · AI Models · Portfolio')">📁</button>
+<button class="ghost" onclick="app('🌐 Browser','github.com/ItzAli143 — 13 repositories')">🌐</button>
+<button class="ghost" onclick="app('🤖 AI Assistant','How can I help you learn today?')">🤖</button>
+<button class="ghost" onclick="app('🎵 Music','Now playing: Lo-fi study beats')">🎵</button>
+<button class="ghost" onclick="app('⚙️ Settings','Theme: Dark · User: Mustansar Ali')">⚙️</button></div></div>
+<div class="card"><b>About the original project</b><p style="color:var(--mut);margin-top:8px">This live page is a working browser version of my project. The full original code is on GitHub: <a href="https://github.com/ItzAli143/Mac-Blend-or-Mini-OperatingSystem-using-Python" target="_blank" rel="noopener">github.com/ItzAli143/Mac-Blend-or-Mini-OperatingSystem-using-Python ↗</a></p></div>
+<footer>Built by Mustansar Ali · BS Artificial Intelligence, University of Kotli</footer></div>
+<script>function app(t,b){wt.textContent=t;wb.textContent=b}
+function tick(){clock.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+tick();setInterval(tick,10000)</script></body></html>
