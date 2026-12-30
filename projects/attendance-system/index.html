@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance Management System — Mustansar Ali</title><meta name="description" content="A desktop attendance system built in C# for managing class records. Here is a working browser version — mark attendance and see the summary:"><style>:root{--bg:#070b14;--card:#0e1626;--line:#1e2c47;--txt:#e8eef9;--mut:#93a5c4;--acc:#38bdf8;--acc2:#a78bfa;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(900px 450px at 80% -10%,#16294d 0,var(--bg) 55%);color:var(--txt);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:34px 20px 60px}a{color:var(--acc);text-decoration:none}
+.back{color:var(--mut);font-size:.95rem}h1{font-size:clamp(1.8rem,5vw,2.7rem);margin:16px 0 8px;line-height:1.15}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:680px;margin-bottom:22px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}.tag{font-size:.78rem;border:1px solid var(--line);color:var(--acc);border-radius:999px;padding:3px 11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.live{color:var(--ok);font-size:.82rem;font-weight:700;letter-spacing:.04em}
+label{font-size:.88rem;color:var(--mut);display:block;margin:12px 0 4px}
+input,select,textarea{width:100%;background:#0a1220;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 12px;font:inherit}
+button{margin-top:14px;background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;color:#06121f;font-weight:700;padding:11px 22px;border-radius:10px;cursor:pointer;font:inherit}
+button.ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.out{margin-top:14px;font-weight:600;color:var(--ok);min-height:1.4em;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:.95rem}
+canvas{max-width:100%;border-radius:10px;border:1px solid var(--line)}input[type=range]{accent-color:var(--acc);padding:0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{color:var(--mut);text-align:center;margin-top:40px;font-size:.9rem}</style></head><body><div class="wrap">
+<a class="back" href="../../">← Mustansar Ali · Portfolio</a>
+<h1>🗂️ Attendance <span class="grad">Management System</span></h1><p class="sub">A desktop attendance system built in C# for managing class records. Here is a working browser version — mark attendance and see the summary:</p><div class="tags"><span class="tag">C#</span><span class="tag">Desktop App</span><span class="tag">Records</span></div>
+<div class="card"><span class="live">▶ LIVE DEMO</span>
+<div class="row"><div><label>Add student</label><input id="name" placeholder="Student name"></div></div>
+<button onclick="add()">Add student</button>
+<div id="list"></div><div class="out" id="sum"></div></div>
+<div class="card"><b>About the original project</b><p style="color:var(--mut);margin-top:8px">This live page is a working browser version of my project. The full original code is on GitHub: <a href="https://github.com/ItzAli143/Attendance-Management-System-using-C-" target="_blank" rel="noopener">github.com/ItzAli143/Attendance-Management-System-using-C- ↗</a></p></div>
+<footer>Built by Mustansar Ali · BS Artificial Intelligence, University of Kotli</footer></div>
+<script>var students=['Ali','Fatima','Ahmed','Ayesha','Bilal'].map(n=>({n:n,p:true}));
+function render(){list.innerHTML='<table><tr><th>Student</th><th>Status</th><th></th></tr>'+
+students.map((s,i)=>'<tr><td>'+s.n+'</td><td>'+(s.p?'Present ✅':'Absent ❌')+'</td><td><button class="ghost" style="margin:0;padding:6px 14px" onclick="toggle('+i+')">Mark '+(s.p?'absent':'present')+'</button></td></tr>').join('')+'</table>';
+var p=students.filter(s=>s.p).length;
+sum.textContent='Present: '+p+'/'+students.length+' ('+Math.round(p/students.length*100)+'%)'}
+function toggle(i){students[i].p=!students[i].p;render()}
+function add(){var n=name.value.trim();if(!n)return;students.push({n:n,p:true});name.value='';render()}
+render()</script></body></html>
