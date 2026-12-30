@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Teaching & Examination Platform — Mustansar Ali</title><meta name="description" content="My final-year project: teachers upload course material, AI generates quizzes, grades answers and chats with students over the course documents (Mistral-7B QLoRA + RAG + Gemini API). Try its core features live:"><style>:root{--bg:#070b14;--card:#0e1626;--line:#1e2c47;--txt:#e8eef9;--mut:#93a5c4;--acc:#38bdf8;--acc2:#a78bfa;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(900px 450px at 80% -10%,#16294d 0,var(--bg) 55%);color:var(--txt);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:34px 20px 60px}a{color:var(--acc);text-decoration:none}
+.back{color:var(--mut);font-size:.95rem}h1{font-size:clamp(1.8rem,5vw,2.7rem);margin:16px 0 8px;line-height:1.15}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:680px;margin-bottom:22px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}.tag{font-size:.78rem;border:1px solid var(--line);color:var(--acc);border-radius:999px;padding:3px 11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.live{color:var(--ok);font-size:.82rem;font-weight:700;letter-spacing:.04em}
+label{font-size:.88rem;color:var(--mut);display:block;margin:12px 0 4px}
+input,select,textarea{width:100%;background:#0a1220;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 12px;font:inherit}
+button{margin-top:14px;background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;color:#06121f;font-weight:700;padding:11px 22px;border-radius:10px;cursor:pointer;font:inherit}
+button.ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.out{margin-top:14px;font-weight:600;color:var(--ok);min-height:1.4em;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:.95rem}
+canvas{max-width:100%;border-radius:10px;border:1px solid var(--line)}input[type=range]{accent-color:var(--acc);padding:0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{color:var(--mut);text-align:center;margin-top:40px;font-size:.9rem}</style></head><body><div class="wrap">
+<a class="back" href="../../">← Mustansar Ali · Portfolio</a>
+<h1>🎓 AI Teaching &amp; <span class="grad">Examination Platform</span></h1><p class="sub">My final-year project: teachers upload course material, AI generates quizzes, grades answers and chats with students over the course documents (Mistral-7B QLoRA + RAG + Gemini API). Try its core features live:</p><div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Mistral-7B QLoRA</span><span class="tag">RAG</span><span class="tag">Gemini API</span><span class="tag">Flask</span><span class="tag">React</span></div>
+<div class="card"><span class="live">▶ LIVE — AI QUIZ GENERATOR</span>
+<label>Paste a paragraph from any lecture:</label>
+<textarea id="qt" rows="3">Machine learning is a branch of artificial intelligence where systems learn patterns from data instead of following fixed rules. Supervised learning uses labelled examples, while unsupervised learning finds hidden structure in unlabelled data.</textarea>
+<button onclick="quiz()">Generate quiz</button><div class="out" id="qo"></div></div>
+<div class="card"><span class="live">▶ LIVE — RAG COURSE CHATBOT (mini)</span>
+<label>Ask about the paragraph above, e.g. "What is supervised learning?"</label>
+<input id="cq" value="What is supervised learning?">
+<button onclick="chat()">Ask</button><div class="out" id="co"></div></div>
+<div class="card"><span class="live">▶ LIVE — AUTO GRADER</span>
+<label>Model answer:</label><input id="ma" value="Photosynthesis converts sunlight water and carbon dioxide into glucose and oxygen">
+<label>Student answer:</label><input id="sa" value="Plants use sunlight and water to make glucose and release oxygen">
+<button onclick="gradeAns()">Grade answer</button><div class="out" id="go"></div></div>
+<div class="card"><b>About the original project</b><p style="color:var(--mut);margin-top:8px">This live page is a working browser version of my project. The full original code is on GitHub: <a href="https://github.com/ItzAli143/AI-assisted-virtual-teaching-and-examination-platform" target="_blank" rel="noopener">github.com/ItzAli143/AI-assisted-virtual-teaching-and-examination-platform ↗</a></p></div>
+<footer>Built by Mustansar Ali · BS Artificial Intelligence, University of Kotli</footer></div>
+<script>function quiz(){var s=document.getElementById('qt').value.split(/[.!?]/).filter(x=>x.trim().length>25);
+if(!s.length){qo.textContent='Paste a longer paragraph.';return}
+var out=s.slice(0,3).map(function(x,i){var w=x.trim().split(/\s+/).filter(w=>w.length>6);
+var k=w.length?w[Math.floor(w.length/2)].replace(/[^A-Za-z]/g,''):'concept';
+return 'Q'+(i+1)+': '+x.trim().replace(new RegExp(k,'i'),'______')+'.  (Answer: '+k+')'}).join('\n');
+document.getElementById('qo').textContent=out}
+function chat(){var doc=document.getElementById('qt').value.toLowerCase().split(/[.!?]/);
+var q=document.getElementById('cq').value.toLowerCase().replace(/[^a-z\s]/g,'').split(/\s+/).filter(w=>w.length>3);
+var best='',bs=0;doc.forEach(function(s){var sc=q.reduce((a,w)=>a+(s.includes(w)?1:0),0);if(sc>bs){bs=sc;best=s}});
+document.getElementById('co').textContent=bs?('📚 From your course material: '+best.trim()+'.'):'Not found in the course material — a grounded RAG system should say so instead of guessing.'}
+function gradeAns(){var m=new Set(ma.value.toLowerCase().replace(/[^a-z\s]/g,'').split(/\s+/).filter(w=>w.length>3));
+var s=new Set(sa.value.toLowerCase().replace(/[^a-z\s]/g,'').split(/\s+/).filter(w=>w.length>3));
+var hit=[...m].filter(w=>s.has(w)).length;var pct=Math.round(hit/m.size*100);
+document.getElementById('go').textContent='Score: '+pct+'% — key concepts matched: '+hit+'/'+m.size}</script></body></html>
