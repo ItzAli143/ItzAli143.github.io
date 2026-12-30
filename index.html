@@ -59,7 +59,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0;color:var
 <header class="hero"><div class="wrap">
 <div class="badge">● Open to funded master's research &amp; AI roles</div>
 <h1>Hi, I'm Mustansar Ali.<br>I build <span class="grad">AI that teaches.</span></h1>
-<p>BS Artificial Intelligence graduate from the University of Kotli, AJK, Pakistan. I fine-tuned Mistral-7B with QLoRA, built RAG chatbots over course material, and shipped a full AI teaching &amp; examination platform. Every project below has a <b>live demo you can try right here</b>.</p>
+<p>BS Artificial Intelligence graduate from the University of Kotli, AJK, Pakistan. I fine-tuned Mistral-7B with QLoRA, built RAG chatbots over course material, and shipped a full AI teaching &amp; examination platform. <b>Every project below links to my real deployed app or original code — click and run it yourself.</b></p>
 <a class="btn btn-p" href="#projects">Try my projects ↓</a>
 <a class="btn btn-o" href="https://github.com/ItzAli143" target="_blank" rel="noopener">GitHub ↗</a>
 <div class="stats">
@@ -76,73 +76,42 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0;color:var
 <h3>🎓 AI-Assisted Virtual Teaching &amp; Examination Platform</h3>
 <p>An end-to-end platform where teachers upload course material and AI generates quizzes and assignments, grades MCQs and theory answers, summarises lectures, and answers student questions through a RAG chatbot grounded in the course documents. The locally fine-tuned model generalised poorly beyond its training department — so I redesigned it as a hybrid local + Gemini API system. That failure analysis is the research lesson I carry forward.</p>
 <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Mistral-7B QLoRA</span><span class="tag">RAG</span><span class="tag">Gemini API</span><span class="tag">Flask</span><span class="tag">React</span><span class="tag">SQLite</span></div>
-<div class="demo">
-<span class="live">▶ LIVE MINI-DEMO — AI Quiz Generator (runs in your browser)</span>
-<label>Paste a paragraph from any lecture:</label>
-<textarea id="quizText" rows="3">Photosynthesis is the process by which green plants convert sunlight, water and carbon dioxide into glucose and oxygen. It takes place mainly in the leaves, inside organelles called chloroplasts.</textarea>
-<button onclick="makeQuiz()">Generate quiz question</button>
-<div class="out" id="quizOut"></div>
 </div>
-<p style="margin-top:14px"><a href="projects/ai-teaching-platform/">▶ Open live demo</a> · <a href="https://github.com/ItzAli143/AI-assisted-virtual-teaching-and-examination-platform" target="_blank" rel="noopener">View source on GitHub ↗</a></p>
+<p style="margin-top:14px"><a href="https://ai-assisted-virtual-teaching-and.onrender.com" target="_blank" rel="noopener">▶ Run live app (Render)</a> · <a href="https://github.com/ItzAli143/AI-assisted-virtual-teaching-and-examination-platform" target="_blank" rel="noopener">View source on GitHub ↗</a></p>
 </div></div></section>
 
 <section id="projects"><div class="wrap">
 <h2>Projects <span>that work</span></h2>
-<p class="sub">Not screenshots — each card below runs a working mini-version of the project in your browser, with the full code on GitHub.</p>
+<p class="sub">Real projects, really deployed. Web apps run live; desktop apps link to original code and screenshots.</p>
 <div class="grid">
 
 <div class="card"><h3>🏠 House Price Prediction</h3>
 <p>Machine-learning regression model (Python + Django) that estimates house prices from area, rooms and location features.</p>
 <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Django</span></div>
-<div class="demo"><span class="live">▶ LIVE DEMO</span>
-<label>Area (sq ft)</label><input id="hpArea" type="number" value="1800">
-<label>Bedrooms</label><input id="hpBed" type="number" value="3">
-<label>Location quality (1–10)</label><input id="hpLoc" type="number" value="7" min="1" max="10">
-<button onclick="predictHouse()">Predict price</button>
-<div class="out" id="hpOut"></div></div>
-<p style="margin-top:12px"><a href="projects/house-price-prediction/">▶ Open live demo</a> · <a href="https://github.com/ItzAli143/House-price-prediction-using-MachineLearning-Django-python" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+</div>
+<p style="margin-top:12px"><a href="https://house-price-prediction-using.onrender.com" target="_blank" rel="noopener">▶ Run live app (Render)</a> · <a href="https://github.com/ItzAli143/House-price-prediction-using-MachineLearning-Django-python" target="_blank" rel="noopener">GitHub ↗</a></p></div>
 
 <div class="card"><h3>🖼️ Photoshop in Python</h3>
 <p>Image-processing project applying filters and adjustments with Python. Try the same idea live:</p>
 <div class="tags"><span class="tag">Python</span><span class="tag">Image Processing</span></div>
-<div class="demo"><span class="live">▶ LIVE DEMO</span>
-<canvas id="psCanvas" width="520" height="260"></canvas>
-<label>Brightness</label><input type="range" id="psBright" min="40" max="180" value="100" oninput="drawPS()">
-<label>Saturation</label><input type="range" id="psSat" min="0" max="250" value="100" oninput="drawPS()">
-<label>Blur</label><input type="range" id="psBlur" min="0" max="6" value="0" oninput="drawPS()">
-</div>
-<p style="margin-top:12px"><a href="projects/photoshop-python/">▶ Open live demo</a> · <a href="https://github.com/ItzAli143/Photoshop_project_using_python" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+<p style="margin-top:12px"><a href="https://github.com/ItzAli143/Photoshop_project_using_python" target="_blank" rel="noopener">GitHub ↗</a></p></div>
 
 <div class="card"><h3>📝 Small Grading System</h3>
 <p>Python grading system that converts marks into grades and remarks — the seed of my later AI auto-grading work.</p>
 <div class="tags"><span class="tag">Python</span><span class="tag">Logic</span></div>
-<div class="demo"><span class="live">▶ LIVE DEMO</span>
-<label>Obtained marks</label><input id="grObt" type="number" value="86">
-<label>Total marks</label><input id="grTot" type="number" value="100">
-<button onclick="grade()">Calculate grade</button>
-<div class="out" id="grOut"></div></div>
-<p style="margin-top:12px"><a href="projects/grading-system/">▶ Open live demo</a> · <a href="https://github.com/ItzAli143/a_small_grading_system" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+</div>
+<p style="margin-top:12px"><a href="projects/grading-system/">▶ Open live demo</a> · <a href="projects/grading-system/">▶ Run original code</a> · <a href="https://github.com/ItzAli143/a_small_grading_system" target="_blank" rel="noopener">GitHub ↗</a></p></div>
 
 <div class="card"><h3>💻 Mac-Blend Mini OS</h3>
 <p>A mini operating-system interface built in Python, exploring how desktop environments manage windows and apps.</p>
 <div class="tags"><span class="tag">Python</span><span class="tag">GUI</span></div>
-<div class="demo"><span class="live">▶ LIVE DEMO — click the dock</span>
-<div id="osScreen" style="background:linear-gradient(135deg,#1e3a5f,#3b2d63);border-radius:10px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px">🖥️ Mac-Blend Desktop</div>
-<div style="display:flex;gap:10px;justify-content:center;margin-top:10px">
-<button style="background:none;font-size:1.4rem" onclick="osApp('📁 Files — Documents, Projects, AI Models')">📁</button>
-<button style="background:none;font-size:1.4rem" onclick="osApp('🌐 Browser — github.com/ItzAli143')">🌐</button>
-<button style="background:none;font-size:1.4rem" onclick="osApp('🤖 AI Assistant — How can I help you learn today?')">🤖</button>
-<button style="background:none;font-size:1.4rem" onclick="osApp('⚙️ Settings — Theme: Dark · User: Mustansar')">⚙️</button></div></div>
-<p style="margin-top:12px"><a href="projects/mini-os/">▶ Open live demo</a> · <a href="https://github.com/ItzAli143/Mac-Blend-or-Mini-OperatingSystem-using-Python" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+</div>
+<p style="margin-top:12px"><a href="https://github.com/ItzAli143/Mac-Blend-or-Mini-OperatingSystem-using-Python" target="_blank" rel="noopener">GitHub ↗</a></p></div>
 
 <div class="card"><h3>📰 BART Text Summarisation</h3>
 <p>NLP coursework using the BART transformer to condense long articles into short summaries.</p>
 <div class="tags"><span class="tag">NLP</span><span class="tag">Transformers</span><span class="tag">BART</span></div>
-<div class="demo"><span class="live">▶ LIVE MINI-DEMO — extractive summary</span>
-<label>Paste text (3+ sentences):</label>
-<textarea id="sumText" rows="4">Artificial intelligence is transforming education around the world. Teachers use AI tools to generate quizzes and grade assignments faster. Students learn from personalised feedback that adapts to their pace. Researchers still study how to make these systems reliable and fair.</textarea>
-<button onclick="summarise()">Summarise</button>
-<div class="out" id="sumOut"></div></div></div>
+</div></div>
 
 <div class="card"><h3>🥔 Potato Disease Classification</h3>
 <p>Convolutional neural network that classifies potato leaf images as healthy, early blight or late blight — AI for agriculture.</p>
@@ -152,7 +121,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0;color:var
 <div class="card"><h3>🗂️ Attendance Management System</h3>
 <p>Desktop attendance system built in C# with records management for classes and students.</p>
 <div class="tags"><span class="tag">C#</span><span class="tag">Desktop App</span></div>
-<p style="margin-top:6px"><a href="projects/attendance-system/">▶ Open live demo</a> · <a href="https://github.com/ItzAli143/Attendance-Management-System-using-C-" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+<p style="margin-top:6px"><a href="https://github.com/ItzAli143/Attendance-Management-System-using-C-" target="_blank" rel="noopener">GitHub ↗</a></p></div>
 
 <div class="card"><h3>🌐 Educational Website</h3>
 <p>Responsive educational website built with HTML, CSS and JavaScript during my full-stack training.</p>
@@ -199,48 +168,6 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0;color:var
 
 <footer><div class="wrap">© 2026 Mustansar Ali · Built with HTML, CSS &amp; JavaScript · Hosted free on GitHub Pages</div></footer>
 
-<script>
-function makeQuiz(){
-  var t=document.getElementById('quizText').value.trim();
-  var s=t.split(/[.!?]/).filter(function(x){return x.trim().length>20});
-  if(!s.length){document.getElementById('quizOut').textContent='Please paste a longer paragraph.';return}
-  var first=s[0].trim();
-  var words=first.split(/\s+/).filter(function(w){return w.length>6});
-  var key=words.length?words[Math.floor(words.length/2)].replace(/[^A-Za-z]/g,''):'concept';
-  var blanked=first.replace(new RegExp(key,'i'),'______');
-  document.getElementById('quizOut').innerHTML='Q: Fill in the blank — “'+blanked+'.”<br>✅ Answer: <b>'+key+'</b>';
-}
-function predictHouse(){
-  var a=+document.getElementById('hpArea').value||0,b=+document.getElementById('hpBed').value||0,l=+document.getElementById('hpLoc').value||1;
-  var price=Math.round((a*8500+b*450000)*(0.7+l*0.06));
-  document.getElementById('hpOut').textContent='Estimated price: PKR '+price.toLocaleString('en-PK');
-}
-function grade(){
-  var o=+document.getElementById('grObt').value||0,t=+document.getElementById('grTot').value||100;
-  var p=t?o/t*100:0,g=p>=90?'A+':p>=80?'A':p>=70?'B':p>=60?'C':p>=50?'D':'F';
-  document.getElementById('grOut').textContent=p.toFixed(1)+'% — Grade '+g+(p>=50?' · Pass ✅':' · Fail ❌');
-}
-function osApp(msg){document.getElementById('osScreen').textContent=msg}
-function summarise(){
-  var s=document.getElementById('sumText').value.split(/[.!?]/).map(function(x){return x.trim()}).filter(function(x){return x.length>15});
-  if(s.length<2){document.getElementById('sumOut').textContent='Please add more sentences.';return}
-  var freq={};s.join(' ').toLowerCase().replace(/[^a-z\s]/g,'').split(/\s+/).forEach(function(w){if(w.length>3)freq[w]=(freq[w]||0)+1});
-  var scored=s.map(function(x){return{x:x,sc:x.toLowerCase().split(/\s+/).reduce(function(a,w){return a+(freq[w]||0)},0)}});
-  scored.sort(function(a,b){return b.sc-a.sc});
-  document.getElementById('sumOut').textContent='Summary: '+scored.slice(0,2).map(function(o){return o.x}).join('. ')+'.';
-}
-function drawPS(){
-  var c=document.getElementById('psCanvas'),x=c.getContext('2d');
-  var b=document.getElementById('psBright').value,s=document.getElementById('psSat').value,bl=document.getElementById('psBlur').value;
-  x.filter='brightness('+b+'%) saturate('+s+'%) blur('+bl+'px)';
-  var g=x.createLinearGradient(0,0,0,260);g.addColorStop(0,'#38bdf8');g.addColorStop(.6,'#a78bfa');g.addColorStop(1,'#f59e0b');
-  x.fillStyle=g;x.fillRect(0,0,520,260);
-  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(420,60,34,0,7);x.fill();
-  x.fillStyle='#123524';x.beginPath();x.moveTo(0,260);x.lineTo(140,110);x.lineTo(280,260);x.fill();
-  x.fillStyle='#1b4d33';x.beginPath();x.moveTo(180,260);x.lineTo(340,90);x.lineTo(520,260);x.fill();
-  x.filter='none';x.fillStyle='#fff';x.font='bold 20px sans-serif';x.fillText('Kotli, AJK — AI Graduate',18,238);
-}
-drawPS();
-</script>
+
 </body>
 </html>
