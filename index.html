@@ -160,6 +160,30 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0;color:var
 <section id="contact"><div class="wrap">
 <h2>Let's <span>Connect</span></h2>
 <p class="sub">For research supervision, collaboration or AI roles:</p>
+
+<form id="contact-form" style="max-width:560px;margin:24px 0;display:grid;gap:12px">
+<input type="text" name="user_name" placeholder="Your name" required style="padding:12px;border-radius:8px;border:1px solid #ccc;font-size:16px">
+<input type="email" name="user_email" placeholder="Your email" required style="padding:12px;border-radius:8px;border:1px solid #ccc;font-size:16px">
+<input type="text" name="subject" placeholder="Subject" required style="padding:12px;border-radius:8px;border:1px solid #ccc;font-size:16px">
+<textarea name="message" placeholder="Your message" rows="5" required style="padding:12px;border-radius:8px;border:1px solid #ccc;font-size:16px;font-family:inherit"></textarea>
+<button type="submit" id="contact-send" style="padding:14px;border:none;border-radius:8px;background:#0b6e4f;color:#fff;font-size:16px;cursor:pointer">Send Message</button>
+<p id="contact-status" style="margin:0"></p>
+</form>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+emailjs.init({publicKey:"EXtWa2b1RzFJzf-GM"});
+document.getElementById("contact-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var btn=document.getElementById("contact-send"),st=document.getElementById("contact-status");
+  btn.disabled=true;btn.textContent="Sending...";st.textContent="";
+  emailjs.sendForm("service_2aikonf","template_ycrj5bq",this).then(function(){
+    st.textContent="Message sent successfully. Thank you!";st.style.color="green";
+    document.getElementById("contact-form").reset();
+  },function(err){
+    st.textContent="Sorry, message could not be sent. Please email me directly.";st.style.color="red";
+  }).finally(function(){btn.disabled=false;btn.textContent="Send Message";});
+});
+</script>
 <p>📧 <a href="mailto:mustansarali123341@gmail.com">mustansarali123341@gmail.com</a><br>
 💻 <a href="https://github.com/ItzAli143" target="_blank" rel="noopener">github.com/ItzAli143</a><br>
 💼 <a href="https://www.linkedin.com/in/mustansar-ali-1499b531b" target="_blank" rel="noopener">LinkedIn — Mustansar Ali</a><br>
